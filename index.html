@@ -155,7 +155,7 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
         tailwind.config = {
@@ -170,11 +170,25 @@
                             50: '#eff6ff',
                             100: '#dbeafe',
                             200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
                             500: '#3b82f6',
                             600: '#2563eb',
                             700: '#1d4ed8',
                             800: '#1e40af',
                             900: '#0f172a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
                         }
                     }
                 }
@@ -188,130 +202,358 @@
             color: #0f172a;
             overflow-x: hidden;
         }
-        .enterprise-hero {
-            background-color: #ffffff;
-            background-image:
-                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37, 99, 235, 0.08), transparent),
-                linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+
+        /* Subtle Architectural Grid Pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
         }
+
+        .enterprise-hero {
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 10% 70%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-32px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(32px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0, 0) scale(1) !important;
+        }
+
+        /* Stagger Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Animated Network Line */
+        .flow-line {
+            stroke-dasharray: 8;
+            animation: dashFlow 20s linear infinite;
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -400; }
+        }
+
+        /* Interactive Card Glow */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Line Clamp */
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+
+        /* Scroll Progress */
         #scroll-progress {
             transform-origin: left;
-            transition: transform 0.1s linear;
+            transition: transform 0.08s linear;
         }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-600 selection:text-white">
 
-    <!-- SCROLL PROGRESS BAR -->
-    <div class="fixed top-0 left-0 right-0 h-0.5 z-[60] bg-transparent pointer-events-none">
-        <div id="scroll-progress" class="h-full w-full bg-gradient-to-r from-brand-700 via-brand-500 to-sky-400 scale-x-0"></div>
+    <!-- TOP SCROLL PROGRESS BAR -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-[70] bg-transparent pointer-events-none">
+        <div id="scroll-progress" class="h-full w-full bg-gradient-to-r from-brand-700 via-brand-500 to-cyan-400 scale-x-0"></div>
     </div>
 
-    <!-- ENTERPRISE HEADER: LOGO ONLY + LOCALE SWITCHER -->
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="#/id-id" id="brand-home-link" class="inline-flex items-center shrink-0">
+    <!-- GLASSMORPHISM NAVIGATION BAR -->
+    <nav id="main-navbar" class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- LOGO -->
+            <a href="#/id-id" id="brand-home-link" class="inline-flex items-center gap-3 shrink-0 group">
                 <img
                     src="https://cdn.reatrixshop.com/img/product/1796061852119-reatrix-interaktive.webp"
                     alt="Reatrix Interactive"
-                    class="h-8 sm:h-10 w-auto object-contain"
+                    class="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 >
             </a>
 
-            <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#ekosistem" data-i18n="nav_units" class="hover:text-brand-700 transition-colors">Unit Bisnis</a>
-                <a href="#legalitas" data-i18n="nav_legal" class="hover:text-brand-700 transition-colors">Tata Kelola &amp; Legalitas</a>
-                <a href="#tentang" data-i18n="nav_about" class="hover:text-brand-700 transition-colors">Tentang Kami</a>
-                <a href="#berita" data-i18n="nav_news" class="hover:text-brand-700 transition-colors">Publikasi</a>
-                <a href="#solusi-bisnis" data-i18n="nav_partner" class="hover:text-brand-700 transition-colors">Kemitraan</a>
-                <a href="#kontak" data-i18n="nav_contact" class="hover:text-brand-700 transition-colors">Kontak</a>
+            <!-- DESKTOP MENU -->
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#tentang" data-i18n="nav_about" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Tentang Kami</a>
+                <a href="#ekosistem" data-i18n="nav_units" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Unit Bisnis</a>
+                <a href="#legalitas" data-i18n="nav_legal" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Tata Kelola &amp; Legalitas</a>
+                <a href="#berita" data-i18n="nav_news" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Publikasi</a>
+                <a href="#solusi-bisnis" data-i18n="nav_partner" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Kemitraan</a>
+                <a href="#kontak" data-i18n="nav_contact" class="hover:text-brand-700 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all">Kontak</a>
             </div>
 
-            <!-- LANGUAGE / LOCALE SWITCHER -->
-            <div class="flex items-center bg-slate-100 hover:bg-slate-200/75 border border-slate-200/90 rounded-lg px-2.5 py-1.5 transition-colors shrink-0">
-                <i class="fa-solid fa-globe text-brand-700 text-xs mr-1.5"></i>
-                <select id="locale-switcher" aria-label="Language and Region" class="bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer pr-1">
-                    <option value="id-id">ID · Indonesia</option>
-                    <option value="en-us">EN · Global</option>
-                    <option value="ms-my">MS · Malaysia</option>
-                    <option value="ja-jp">JA · 日本</option>
-                    <option value="zh-cn">ZH · 简体中文</option>
-                </select>
+            <!-- RIGHT ACTIONS: LOCALE + MOBILE BUTTON -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/90 rounded-xl px-2.5 py-2 transition-colors">
+                    <i class="fa-solid fa-globe text-brand-600 text-xs mr-1.5"></i>
+                    <select id="locale-switcher" aria-label="Language and Region" class="bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer pr-1">
+                        <option value="id-id">ID · Indonesia</option>
+                        <option value="en-us">EN · Global</option>
+                        <option value="ms-my">MS · Malaysia</option>
+                        <option value="ja-jp">JA · 日本</option>
+                        <option value="zh-cn">ZH · 简体中文</option>
+                    </select>
+                </div>
+
+                <!-- MOBILE MENU TOGGLE -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE DRAWER MENU -->
+        <div id="mobile-menu-drawer" class="lg:hidden max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white border-b border-slate-200/80">
+            <div class="px-4 py-4 space-y-2 text-sm font-semibold text-slate-700">
+                <a href="#tentang" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Tentang Kami</a>
+                <a href="#ekosistem" data-i18n="nav_units" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Unit Bisnis</a>
+                <a href="#legalitas" data-i18n="nav_legal" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Tata Kelola &amp; Legalitas</a>
+                <a href="#berita" data-i18n="nav_news" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Publikasi</a>
+                <a href="#solusi-bisnis" data-i18n="nav_partner" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Kemitraan</a>
+                <a href="#kontak" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-brand-50 hover:text-brand-700 transition-colors">Kontak</a>
             </div>
         </div>
     </nav>
 
-    <!-- TIGHT & EXECUTIVE HERO SECTION -->
-    <header class="enterprise-hero border-b border-slate-200/80 pt-5 pb-12 sm:pt-8 sm:pb-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-9 sm:pb-12 border-b border-slate-200/80">
-                <div class="lg:col-span-8 reveal active">
-                    <h1 id="hero-headline" class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-4">
-                        Menghubungkan <span class="text-brand-600">Media Teknologi</span> &amp; <span class="text-brand-600">Niaga Digital</span> dalam Satu Jaringan.
+    <!-- HERO SECTION: CORPORATE ECOSYSTEM SHOWCASE -->
+    <header class="enterprise-hero bg-grid-pattern relative overflow-hidden border-b border-slate-200/80 pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Decorative Ambient Orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-400/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -left-32 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- LEFT COLUMN: EXECUTIVE COPY -->
+                <div class="lg:col-span-7 reveal-up is-visible">
+                    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-brand-200/80 shadow-xs px-3.5 py-1.5 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Reatrix Digital Ecosystem</span>
+                    </div>
+
+                    <h1 id="hero-headline" class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
+                        Menghubungkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Media Teknologi</span> &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Niaga Digital</span> dalam Satu Jaringan.
                     </h1>
 
-                    <p id="hero-description" class="text-sm sm:text-[17px] text-slate-600 leading-relaxed max-w-3xl">
+                    <p id="hero-description" class="text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-2xl mb-8">
                         Reatrix Interactive merupakan jaringan bisnis digital yang menjembatani ekosistem informasi dan perdagangan produk digital di Indonesia. Melalui sinergi dua entitas resmi—PT Reatrix Media Indonesia di sektor media teknologi dan PT Reatrix Digital Indokarya di sektor distribusi produk digital—kami menghadirkan layanan yang kredibel, cepat, dan terpercaya.
                     </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#ekosistem" class="group bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm px-7 py-4 rounded-xl transition-all shadow-lg shadow-brand-600/20 hover:shadow-brand-600/35 inline-flex items-center justify-center gap-2.5">
+                            <span data-i18n="cta_explore">Eksplorasi Unit Bisnis</span>
+                            <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#legalitas" class="group bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 hover:border-brand-300 font-semibold text-sm px-7 py-4 rounded-xl transition-all inline-flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-shield-check text-brand-600"></i>
+                            <span data-i18n="cta_legal">Verifikasi Legalitas PT</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 reveal active">
-                    <a href="#ekosistem" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-sm inline-flex items-center justify-between">
-                        <span data-i18n="cta_explore">Eksplorasi Unit Bisnis</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
-                    <a href="#legalitas" class="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all inline-flex items-center justify-between">
-                        <span data-i18n="cta_legal">Verifikasi Legalitas PT</span>
-                        <i class="fa-solid fa-shield-check text-brand-600 text-xs"></i>
-                    </a>
+                <!-- RIGHT COLUMN: INTERACTIVE ECOSYSTEM ARCHITECTURE CARD -->
+                <div class="lg:col-span-5 reveal-scale delay-200 is-visible">
+                    <div class="relative bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-2xl shadow-slate-900/5">
+                        <!-- Top Ecosystem Hub -->
+                        <div class="text-center pb-6 border-b border-dashed border-slate-200 relative">
+                            <div class="inline-flex items-center justify-center bg-slate-50 border border-slate-200/90 rounded-2xl px-5 py-3 shadow-xs mb-2">
+                                <img src="https://cdn.reatrixshop.com/img/product/1796061852119-reatrix-interaktive.webp" alt="Reatrix Interactive" class="h-8 w-auto object-contain">
+                            </div>
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Holding &amp; Digital Network</p>
+                        </div>
+
+                        <!-- Animated Connector Lines (SVG) -->
+                        <div class="flex justify-center py-2">
+                            <svg class="w-48 h-10 text-brand-500" viewBox="0 0 200 40" fill="none">
+                                <path d="M100 0 V18 H35 V40" stroke="currentColor" stroke-width="2" class="flow-line"/>
+                                <path d="M100 0 V18 H165 V40" stroke="currentColor" stroke-width="2" class="flow-line"/>
+                                <circle cx="100" cy="18" r="4" fill="#2563eb"/>
+                            </svg>
+                        </div>
+
+                        <!-- Two Subsidiaries Nodes -->
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <!-- Node 1 -->
+                            <a href="https://www.reatrixweb.com" target="_blank" rel="noopener" class="group bg-slate-50 hover:bg-brand-50/60 border border-slate-200 hover:border-brand-300 rounded-2xl p-4 transition-all duration-300 animate-float">
+                                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-3 shadow-2xs">
+                                    <i class="fa-solid fa-newspaper text-brand-600 text-sm"></i>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 block">Media Tech</span>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 mt-0.5 group-hover:text-brand-700">ReatrixWeb</h3>
+                                <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">PT Reatrix Media Indonesia</p>
+                            </a>
+
+                            <!-- Node 2 -->
+                            <a href="https://www.reatrixshop.com" target="_blank" rel="noopener" class="group bg-slate-50 hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 rounded-2xl p-4 transition-all duration-300 animate-float-delayed">
+                                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-3 shadow-2xs">
+                                    <i class="fa-solid fa-bolt text-sky-600 text-sm"></i>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 block">Digital Commerce</span>
+                                <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 mt-0.5 group-hover:text-sky-700">ReatrixShop</h3>
+                                <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">PT Reatrix Digital Indokarya</p>
+                            </a>
+                        </div>
+
+                        <!-- Verified Footer Badge -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Terdaftar Resmi Kemenkumham
+                            </span>
+                            <span class="font-mono text-[11px] text-slate-400">EST. 2023</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- CORPORATE KEY FIGURES -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-7 sm:pt-9 reveal active">
-                <div class="border-l-2 border-brand-600 pl-4">
-                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">2 PT</div>
-                    <p data-i18n="kpi_entities" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Entitas Berbadan Hukum</p>
+            <!-- CORPORATE KEY METRICS (ANIMATED COUNTERS) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14 pt-10 border-t border-slate-200/80">
+                <div class="reveal-up bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-brand-300 transition-colors">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        <span class="counter" data-target="2">0</span> PT
+                    </div>
+                    <p data-i18n="kpi_entities" class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Entitas Berbadan Hukum</p>
                 </div>
-                <div class="border-l-2 border-slate-300 pl-4">
-                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">4.000+</div>
-                    <p data-i18n="kpi_traffic" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Trafik Organik Harian</p>
+
+                <div class="reveal-up delay-100 bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-brand-300 transition-colors">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        <span class="counter" data-target="4000">0</span>+
+                    </div>
+                    <p data-i18n="kpi_traffic" class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Trafik Organik Harian</p>
                 </div>
-                <div class="border-l-2 border-slate-300 pl-4">
+
+                <div class="reveal-up delay-200 bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-brand-300 transition-colors">
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">24/7</div>
-                    <p data-i18n="kpi_auto" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Sistem Otomatisasi</p>
+                    <p data-i18n="kpi_auto" class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Sistem Otomatisasi</p>
                 </div>
-                <div class="border-l-2 border-brand-600 pl-4">
+
+                <div class="reveal-up delay-300 bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-brand-300 transition-colors">
                     <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-700">Global</div>
-                    <p data-i18n="kpi_reach" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Akses Lintas Wilayah</p>
+                    <p data-i18n="kpi_reach" class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Akses Lintas Wilayah</p>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- UNIT BISNIS / EKOSISTEM PERUSAHAAN -->
-    <section id="ekosistem" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <!-- ABOUT & CORPORATE VISION -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-6 reveal-left">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                        <span class="w-6 h-0.5 bg-brand-600"></span>
+                        Tentang Perusahaan
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+                        Sinergi Informasi &amp; Infrastruktur Perdagangan Digital
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                        Didirikan dan dipimpin oleh <strong>Wahyu Hidayat</strong>, <strong>Reatrix Interactive</strong> membangun fondasi jaringan bisnis digital yang memadukan kekuatan publikasi teknologi dengan sistem distribusi produk digital modern untuk melayani konsumen maupun mitra industri secara berkelanjutan.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="spotlight-card bg-slate-50 p-5 rounded-2xl border border-slate-200/90 hover:border-brand-300 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-building-shield"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-slate-900 text-sm mb-1">Kredibilitas Korporat</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Struktur perseroan terpisah dengan kepatuhan legalitas yang terverifikasi.</p>
+                        </div>
+
+                        <div class="spotlight-card bg-slate-50 p-5 rounded-2xl border border-slate-200/90 hover:border-brand-300 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-slate-900 text-sm mb-1">Arsitektur Modern</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Sistem layanan cloud berkecepatan tinggi dengan otomatisasi penuh.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 reveal-right">
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-900 text-white rounded-3xl p-7 sm:p-10 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-brand-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-brand-300 bg-white/10 px-3 py-1 rounded-full mb-4">
+                            Arah Strategis &amp; Misi
+                        </span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug mb-6">
+                            Menghadirkan jaringan media teknologi dan distribusi produk digital yang kredibel, cepat, dan terpercaya.
+                        </h3>
+
+                        <ul class="space-y-4 text-xs sm:text-sm text-slate-300 border-t border-white/15 pt-6">
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</span>
+                                <span>Menyajikan jurnalisme teknologi, gadget, dan industri game yang akurat serta independen.</span>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</span>
+                                <span>Menyediakan akses produk digital, voucher, dan lisensi resmi secara instan dan terjamin.</span>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</span>
+                                <span>Memperluas kolaborasi strategis dengan brand teknologi, penerbit, dan mitra bisnis global.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSINESS UNITS / EKOSISTEM PERUSAHAAN -->
+    <section id="ekosistem" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Struktur Unit Usaha</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                        <span class="w-6 h-0.5 bg-brand-600"></span>
+                        Struktur Unit Usaha
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                         Dua Pilar Utama Jaringan Bisnis
                     </h2>
                 </div>
@@ -322,91 +564,91 @@
 
             <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
                 <!-- PILAR 1: PT REATRIX MEDIA INDONESIA -->
-                <div class="reveal bg-slate-50/70 rounded-2xl border border-slate-200 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                <div class="reveal-up spotlight-card group bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 hover:shadow-2xl hover:shadow-brand-900/5 hover:-translate-y-1.5 hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-200/80">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Logo-reatrixweb-head-v2.svg" alt="Logo ReatrixWeb" class="h-8 w-auto object-contain">
-                            <span class="bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap shrink-0">
+                        <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-100">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Logo-reatrixweb-head-v2.svg" alt="Logo ReatrixWeb" class="h-8 sm:h-9 w-auto object-contain">
+                            <span class="bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-bold px-3.5 py-1 rounded-full whitespace-nowrap shrink-0">
                                 Media &amp; Teknologi
                             </span>
                         </div>
 
-                        <h3 class="font-display text-xl font-bold text-slate-900">
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
                             PT REATRIX MEDIA INDONESIA
                         </h3>
-                        <p class="text-xs font-semibold text-brand-600 uppercase tracking-wider mt-1 mb-4">
+                        <p class="text-xs font-bold text-brand-600 uppercase tracking-wider mt-1 mb-4">
                             Portal Resmi: ReatrixWeb.com
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed mb-6">
                             Perusahaan media digital yang menyajikan berita terkini seputar industri video game, esports, gadget, dan teknologi informasi dengan standar redaksi profesional serta distribusi informasi lintas platform.
                         </p>
 
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-8">
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Jurnalisme Gaming, Esports &amp; Teknologi
                             </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Ulasan Perangkat Keras (Hardware) &amp; Panduan Digital
                             </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Layanan Media Partner &amp; Publikasi Korporasi
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs sm:text-sm">
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
                         <span class="text-slate-500 font-medium truncate pr-2">infokerjasama@reatrixweb.com</span>
-                        <a href="https://www.reatrixweb.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-bold text-brand-700 hover:text-brand-800 whitespace-nowrap">
+                        <a href="https://www.reatrixweb.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-bold text-brand-700 hover:text-brand-800 whitespace-nowrap group/link">
                             Kunjungi Portal
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- PILAR 2: PT REATRIX DIGITAL INDOKARYA -->
-                <div class="reveal bg-slate-50/70 rounded-2xl border border-slate-200 p-6 sm:p-8 hover:bg-white hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                <div class="reveal-up delay-150 spotlight-card group bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 hover:shadow-2xl hover:shadow-sky-900/5 hover:-translate-y-1.5 hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-200/80">
-                            <img src="https://cdn.reatrixshop.com/img/product/1795539663658-reatrixshop-logo-v2.webp" alt="Logo ReatrixShop" class="h-8 w-auto object-contain">
-                            <span class="bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap shrink-0">
+                        <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-100">
+                            <img src="https://cdn.reatrixshop.com/img/product/1795539663658-reatrixshop-logo-v2.webp" alt="Logo ReatrixShop" class="h-8 sm:h-9 w-auto object-contain">
+                            <span class="bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold px-3.5 py-1 rounded-full whitespace-nowrap shrink-0">
                                 Niaga Produk Digital
                             </span>
                         </div>
 
-                        <h3 class="font-display text-xl font-bold text-slate-900">
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
                             PT REATRIX DIGITAL INDOKARYA
                         </h3>
-                        <p class="text-xs font-semibold text-brand-600 uppercase tracking-wider mt-1 mb-4">
+                        <p class="text-xs font-bold text-sky-600 uppercase tracking-wider mt-1 mb-4">
                             Platform Resmi: ReatrixShop.com
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed mb-6">
                             Perusahaan distribusi produk digital yang menyediakan langganan aplikasi premium, lisensi perangkat lunak, voucher digital, akun game, serta Steam Key dengan pemrosesan otomatis 24 jam.
                         </p>
 
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-8">
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-8">
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Langganan Aplikasi Premium &amp; Lisensi Software
                             </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Distribusi Voucher Digital, Akun Game &amp; Steam Key
                             </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-check text-brand-600 text-xs"></i>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
                                 Infrastruktur Fulfillment Otomatis 24/7 &amp; Garansi Layanan
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs sm:text-sm">
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
                         <span class="text-slate-500 font-medium truncate pr-2">cs@reatrixshop.com</span>
-                        <a href="https://www.reatrixshop.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-bold text-brand-700 hover:text-brand-800 whitespace-nowrap">
+                        <a href="https://www.reatrixshop.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-bold text-sky-700 hover:text-sky-800 whitespace-nowrap group/link">
                             Kunjungi Store
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
                     </div>
                 </div>
@@ -414,47 +656,50 @@
         </div>
     </section>
 
-    <!-- TATA KELOLA & LEGALITAS BADAN HUKUM -->
-    <section id="legalitas" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <!-- CORPORATE GOVERNANCE & LEGALITY -->
+    <section id="legalitas" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="mb-10 reveal">
-                <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+            <div class="mb-12 reveal-up">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold mb-3">
                     <i class="fa-solid fa-shield-check text-emerald-600"></i>
                     Tata Kelola &amp; Kepatuhan Korporasi
                 </div>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                     Identitas Badan Hukum Resmi
                 </h2>
-                <p class="text-slate-600 text-sm mt-2 max-w-2xl">
+                <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
                     Seluruh unit operasional dalam jaringan Reatrix Interactive bernaung di bawah perseroan terbatas yang terdaftar resmi dan terverifikasi.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
                 <!-- LEGALITAS PT 1 -->
-                <div class="reveal bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                <div class="reveal-left bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
                     <div class="bg-slate-900 px-6 py-4 flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-white">Unit Media &amp; Teknologi</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-certificate text-brand-400"></i>
+                            Unit Media &amp; Teknologi
+                        </span>
                         <span class="text-xs font-semibold text-brand-300">ReatrixWeb.com</span>
                     </div>
-                    <div class="p-6 divide-y divide-slate-100 text-xs sm:text-sm">
-                        <div class="py-3 flex justify-between gap-4">
+                    <div class="p-6 sm:p-7 divide-y divide-slate-100 text-xs sm:text-sm">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Nama Perseroan</span>
                             <span class="font-bold text-slate-900 text-right">PT REATRIX MEDIA INDONESIA</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Nomor Induk Berusaha (NIB)</span>
-                            <span class="font-mono font-bold text-brand-700 text-right">2001250085123</span>
+                            <span class="font-mono font-bold text-brand-700 text-right bg-brand-50 px-2.5 py-0.5 rounded-md">2001250085123</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Pengesahan (SK AHU)</span>
                             <span class="font-mono font-semibold text-slate-900 text-right">AHU-000281.AH.01.30.Tahun 2025</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Korespondensi Resmi</span>
                             <span class="font-semibold text-slate-800 text-right">infokerjasama@reatrixweb.com</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Saluran Telepon / WA</span>
                             <span class="font-semibold text-slate-800 text-right">+62 851-4228-3153</span>
                         </div>
@@ -462,29 +707,32 @@
                 </div>
 
                 <!-- LEGALITAS PT 2 -->
-                <div class="reveal bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                <div class="reveal-right bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
                     <div class="bg-brand-800 px-6 py-4 flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-white">Unit Distribusi Produk Digital</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-certificate text-sky-300"></i>
+                            Unit Distribusi Produk Digital
+                        </span>
                         <span class="text-xs font-semibold text-brand-200">ReatrixShop.com</span>
                     </div>
-                    <div class="p-6 divide-y divide-slate-100 text-xs sm:text-sm">
-                        <div class="py-3 flex justify-between gap-4">
+                    <div class="p-6 sm:p-7 divide-y divide-slate-100 text-xs sm:text-sm">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Nama Perseroan</span>
                             <span class="font-bold text-slate-900 text-right">PT REATRIX DIGITAL INDOKARYA</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Nomor Induk Berusaha (NIB)</span>
-                            <span class="font-mono font-bold text-brand-700 text-right">2701260052823</span>
+                            <span class="font-mono font-bold text-brand-700 text-right bg-brand-50 px-2.5 py-0.5 rounded-md">2701260052823</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Pengesahan (SK AHU)</span>
                             <span class="font-mono font-semibold text-slate-900 text-right">AHU-005283.AH.01.30.Tahun 2026</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Korespondensi Resmi</span>
                             <span class="font-semibold text-slate-800 text-right">cs@reatrixshop.com</span>
                         </div>
-                        <div class="py-3 flex justify-between gap-4">
+                        <div class="py-3.5 flex justify-between gap-4">
                             <span class="text-slate-500">Saluran Telepon / WA</span>
                             <span class="font-semibold text-slate-800 text-right">+62 851-4228-3153</span>
                         </div>
@@ -494,162 +742,119 @@
         </div>
     </section>
 
-    <!-- PROFIL EKOSISTEM & VISI MISI -->
-    <section id="tentang" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <!-- LATEST PUBLICATIONS / NEWS FEED -->
+    <section id="berita" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div class="lg:col-span-6 reveal">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Tentang Perusahaan</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                        Sinergi Informasi &amp; Infrastruktur Perdagangan Digital
-                    </h2>
-                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                        Didirikan dan dipimpin oleh <strong>Wahyu Hidayat</strong>, <strong>Reatrix Interactive</strong> membangun fondasi jaringan bisnis digital yang memadukan kekuatan publikasi teknologi dengan sistem distribusi produk digital modern untuk melayani konsumen maupun mitra industri secara berkelanjutan.
-                    </p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/90">
-                            <h4 class="font-display font-bold text-slate-900 text-xs sm:text-sm mb-1">Kredibilitas Korporat</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Struktur perseroan terpisah dengan kepatuhan legalitas yang terverifikasi.</p>
-                        </div>
-                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/90">
-                            <h4 class="font-display font-bold text-slate-900 text-xs sm:text-sm mb-1">Arsitektur Modern</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Sistem layanan cloud berkecepatan tinggi dengan otomatisasi penuh.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6 reveal">
-                    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-400 block mb-2">Arah Strategis</span>
-                        <h3 class="font-display text-lg sm:text-xl font-bold leading-snug mb-5">
-                            Menghadirkan jaringan media teknologi dan distribusi produk digital yang kredibel, cepat, dan terpercaya.
-                        </h3>
-                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300 border-t border-white/10 pt-5">
-                            <li class="flex items-start gap-3">
-                                <span class="w-5 h-5 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                                <span>Menyajikan jurnalisme teknologi, gadget, dan industri game yang akurat serta independen.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-5 h-5 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                                <span>Menyediakan akses produk digital, voucher, dan lisensi resmi secara instan dan terjamin.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-5 h-5 rounded-full bg-brand-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                                <span>Memperluas kolaborasi strategis dengan brand teknologi, penerbit, dan mitra bisnis global.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PUBLIKASI & BERITA TERBARU -->
-    <section id="berita" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 reveal-up">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Publikasi Redaksi</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                        <span class="w-6 h-0.5 bg-brand-600"></span>
+                        Publikasi Redaksi
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                         Pembaruan Terbaru ReatrixWeb
                     </h2>
                 </div>
-                <a href="https://www.reatrixweb.com" target="_blank" rel="noopener" class="text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-800 inline-flex items-center gap-1.5">
+                <a href="https://www.reatrixweb.com" target="_blank" rel="noopener" class="group text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-800 inline-flex items-center gap-2">
                     Portal Berita Lengkap
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                 </a>
             </div>
 
-            <div id="headline-container" class="mb-5 reveal"></div>
+            <div id="headline-container" class="mb-6 reveal-up"></div>
 
-            <div id="list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
-                <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-xs sm:text-sm font-medium">
-                    Memuat publikasi terbaru dari PT Reatrix Media Indonesia...
+            <div id="list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal-up">
+                <div class="col-span-full text-center py-14 bg-white rounded-3xl border border-slate-200 text-slate-500 text-xs sm:text-sm font-medium flex flex-col items-center gap-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-xl"></i>
+                    <span>Memuat publikasi terbaru dari PT Reatrix Media Indonesia...</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SOLUSI KEMITRAAN & IKLAN -->
-    <section id="solusi-bisnis" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <!-- B2B PARTNERSHIP & MEDIA SOLUTIONS -->
+    <section id="solusi-bisnis" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="mb-10 reveal">
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Layanan Korporasi B2B</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <div class="mb-12 reveal-up">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                    <span class="w-6 h-0.5 bg-brand-600"></span>
+                    Layanan Korporasi B2B
+                </div>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                     Solusi Publikasi &amp; Kerja Sama Media
                 </h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
                 <!-- PAKET 1 -->
-                <div class="reveal bg-slate-50/70 rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:bg-white hover:shadow-md transition-all">
+                <div class="reveal-up spotlight-card bg-slate-50/70 rounded-3xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <div>
-                        <span class="inline-block text-[11px] font-semibold text-brand-700 bg-brand-50 px-3 py-0.5 rounded-full mb-3">
+                        <span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-4">
                             Display Banner
                         </span>
-                        <h3 class="font-display text-lg font-bold text-slate-900">Basic Ads</h3>
-                        <div class="mt-2 mb-5 flex items-baseline gap-1">
-                            <span class="font-display text-2xl font-extrabold text-slate-900">Rp 750.000</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Basic Ads</h3>
+                        <div class="mt-2 mb-6 flex items-baseline gap-1">
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Rp 750.000</span>
                             <span class="text-xs text-slate-500">/ bulan</span>
                         </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Banner Sidebar Semua Artikel</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Format Image / GIF Supported</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Direct Link ke Website Klien</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Laporan Statistik Bulanan</li>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Banner Sidebar Semua Artikel</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Format Image / GIF Supported</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Direct Link ke Website Klien</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Laporan Statistik Bulanan</li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20tertarik%20dengan%20paket%20Basic%20Ads." target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-700 bg-white text-slate-800 text-center text-xs sm:text-sm font-semibold transition-all">
+                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20tertarik%20dengan%20paket%20Basic%20Ads." target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-700 bg-white text-slate-800 text-center text-xs sm:text-sm font-bold transition-all">
                         Pilih Paket
                     </a>
                 </div>
 
                 <!-- PAKET 2 -->
-                <div class="reveal bg-white rounded-2xl border-2 border-brand-600 p-6 sm:p-7 flex flex-col justify-between shadow-md relative">
-                    <div class="absolute -top-3 right-5 bg-brand-600 text-white text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
-                        Populer
+                <div class="reveal-up delay-150 spotlight-card bg-white rounded-3xl border-2 border-brand-600 p-7 sm:p-8 flex flex-col justify-between shadow-xl shadow-brand-600/10 hover:-translate-y-1 transition-all duration-300 relative">
+                    <div class="absolute -top-3.5 right-6 bg-brand-600 text-white text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        Paling Populer
                     </div>
                     <div>
-                        <span class="inline-block text-[11px] font-semibold text-brand-700 bg-brand-50 px-3 py-0.5 rounded-full mb-3">
+                        <span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-4">
                             Sponsored Article
                         </span>
-                        <h3 class="font-display text-lg font-bold text-slate-900">Professional</h3>
-                        <div class="mt-2 mb-5 flex items-baseline gap-1">
-                            <span class="font-display text-2xl font-extrabold text-slate-900">Rp 2.500.000</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Professional</h3>
+                        <div class="mt-2 mb-6 flex items-baseline gap-1">
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Rp 2.500.000</span>
                             <span class="text-xs text-slate-500">/ permanen</span>
                         </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
-                            <li class="flex items-center gap-2 font-medium"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Artikel Tayang Permanen</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> SEO Optimized &amp; Google News</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> 2 Do-Follow Backlink Otoritas</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Penulisan oleh Tim Redaksi</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Share ke 5+ Sosial Media Resmi</li>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-8">
+                            <li class="flex items-center gap-2.5 font-semibold"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Artikel Tayang Permanen</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> SEO Optimized &amp; Google News</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> 2 Do-Follow Backlink Otoritas</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Penulisan oleh Tim Redaksi</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Share ke 5+ Sosial Media Resmi</li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20ingin%20memesan%20paket%20Professional." target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-center text-xs sm:text-sm font-semibold transition-all">
+                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20ingin%20memesan%20paket%20Professional." target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-center text-xs sm:text-sm font-bold shadow-md shadow-brand-600/20 transition-all">
                         Pesan Sekarang
                     </a>
                 </div>
 
                 <!-- PAKET 3 -->
-                <div class="reveal bg-slate-50/70 rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:bg-white hover:shadow-md transition-all">
+                <div class="reveal-up delay-300 spotlight-card bg-slate-50/70 rounded-3xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <div>
-                        <span class="inline-block text-[11px] font-semibold text-brand-700 bg-brand-50 px-3 py-0.5 rounded-full mb-3">
+                        <span class="inline-block text-[11px] font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-4">
                             Corporate Partner
                         </span>
-                        <h3 class="font-display text-lg font-bold text-slate-900">Enterprise</h3>
-                        <div class="mt-2 mb-5 flex items-baseline gap-1">
-                            <span class="font-display text-2xl font-extrabold text-slate-900">Custom</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Enterprise</h3>
+                        <div class="mt-2 mb-6 flex items-baseline gap-1">
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Custom</span>
                             <span class="text-xs text-slate-500">/ kampanye</span>
                         </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-6">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Native Ads &amp; Sticky Header</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Product Review &amp; Video Preview</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Exclusive Media Partnership</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Kampanye Lintas Media &amp; Store</li>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Native Ads &amp; Sticky Header</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Product Review &amp; Video Preview</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Exclusive Media Partnership</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-brand-600 text-xs"></i> Kampanye Lintas Media &amp; Store</li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20ingin%20diskusi%20kemitraan%20Enterprise." target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-700 bg-white text-slate-800 text-center text-xs sm:text-sm font-semibold transition-all">
+                    <a href="https://wa.me/6285142283153?text=Halo%20Reatrix%20Interactive,%20saya%20ingin%20diskusi%20kemitraan%20Enterprise." target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-700 bg-white text-slate-800 text-center text-xs sm:text-sm font-bold transition-all">
                         Hubungi Tim Bisnis
                     </a>
                 </div>
@@ -657,48 +862,51 @@
         </div>
     </section>
 
-    <!-- FAQ RINGKAS -->
-    <section id="faq" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200/80">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="mb-8 reveal">
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Pusat Informasi</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <div class="mb-10 reveal-up">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                    <span class="w-6 h-0.5 bg-brand-600"></span>
+                    Pusat Informasi
+                </div>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                     Pertanyaan Umum (FAQ)
                 </h2>
             </div>
 
-            <div class="space-y-3 reveal">
-                <div class="rtx-faq-item bg-white border border-slate-200 rounded-xl overflow-hidden transition-all">
-                    <button class="rtx-faq-trigger w-full px-5 py-4 flex justify-between items-center text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm text-slate-900">Apa perbedaan PT Reatrix Media Indonesia dan PT Reatrix Digital Indokarya?</span>
+            <div class="space-y-3.5 reveal-up">
+                <div class="rtx-faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button class="rtx-faq-trigger w-full px-6 py-5 flex justify-between items-center text-left">
+                        <span class="font-display font-bold text-xs sm:text-base text-slate-900">Apa perbedaan PT Reatrix Media Indonesia dan PT Reatrix Digital Indokarya?</span>
                         <i class="rtx-faq-icon fa-solid fa-chevron-down text-brand-600 text-xs transition-transform duration-300 ml-3"></i>
                     </button>
                     <div class="rtx-faq-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
                             Keduanya berada dalam jaringan bisnis <strong>Reatrix Interactive</strong>. <strong>PT Reatrix Media Indonesia</strong> mengelola portal berita gaming dan teknologi <em>ReatrixWeb.com</em>, sedangkan <strong>PT Reatrix Digital Indokarya</strong> mengelola platform perdagangan produk digital <em>ReatrixShop.com</em>.
                         </div>
                     </div>
                 </div>
 
-                <div class="rtx-faq-item bg-white border border-slate-200 rounded-xl overflow-hidden transition-all">
-                    <button class="rtx-faq-trigger w-full px-5 py-4 flex justify-between items-center text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm text-slate-900">Bagaimana cara menghubungi layanan pelanggan ReatrixShop maupun redaksi ReatrixWeb?</span>
+                <div class="rtx-faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button class="rtx-faq-trigger w-full px-6 py-5 flex justify-between items-center text-left">
+                        <span class="font-display font-bold text-xs sm:text-base text-slate-900">Bagaimana cara menghubungi layanan pelanggan ReatrixShop maupun redaksi ReatrixWeb?</span>
                         <i class="rtx-faq-icon fa-solid fa-chevron-down text-brand-600 text-xs transition-transform duration-300 ml-3"></i>
                     </button>
                     <div class="rtx-faq-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
                             Hubungi WhatsApp terpusat di <strong>+62 851-4228-3153</strong>, email <strong>cs@reatrixshop.com</strong> untuk dukungan ReatrixShop, atau <strong>infokerjasama@reatrixweb.com</strong> untuk publikasi dan kemitraan ReatrixWeb.
                         </div>
                     </div>
                 </div>
 
-                <div class="rtx-faq-item bg-white border border-slate-200 rounded-xl overflow-hidden transition-all">
-                    <button class="rtx-faq-trigger w-full px-5 py-4 flex justify-between items-center text-left">
-                        <span class="font-display font-bold text-xs sm:text-sm text-slate-900">Apakah seluruh entitas operasional dalam jaringan ini memiliki badan hukum resmi?</span>
+                <div class="rtx-faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button class="rtx-faq-trigger w-full px-6 py-5 flex justify-between items-center text-left">
+                        <span class="font-display font-bold text-xs sm:text-base text-slate-900">Apakah seluruh entitas operasional dalam jaringan ini memiliki badan hukum resmi?</span>
                         <i class="rtx-faq-icon fa-solid fa-chevron-down text-brand-600 text-xs transition-transform duration-300 ml-3"></i>
                     </button>
                     <div class="rtx-faq-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                        <div class="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        <div class="px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
                             Ya. PT Reatrix Media Indonesia terdaftar dengan NIB <strong>2001250085123</strong> (AHU-000281.AH.01.30.Tahun 2025) dan PT Reatrix Digital Indokarya terdaftar dengan NIB <strong>2701260052823</strong> (AHU-005283.AH.01.30.Tahun 2026).
                         </div>
                     </div>
@@ -707,13 +915,16 @@
         </div>
     </section>
 
-    <!-- SALURAN KORESPONDENSI RESMI (TANPA FORM TIKET) -->
-    <section id="kontak" class="py-14 sm:py-20 bg-white">
+    <!-- OFFICIAL COMMUNICATION CHANNELS -->
+    <section id="kontak" class="py-16 sm:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-up">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 block mb-1.5">Kontak &amp; Korespondensi</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 mb-2">
+                        <span class="w-6 h-0.5 bg-brand-600"></span>
+                        Kontak &amp; Korespondensi
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                         Saluran Komunikasi Resmi
                     </h2>
                 </div>
@@ -722,57 +933,57 @@
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-                <a href="https://wa.me/6285142283153" target="_blank" rel="noopener" class="group bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up">
+                <a href="https://wa.me/6285142283153" target="_blank" rel="noopener" class="spotlight-card group bg-slate-50 hover:bg-white p-7 rounded-3xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
                     </div>
                     <p class="text-xs font-semibold text-slate-500 mb-1">Telepon / WhatsApp Terpusat</p>
-                    <p class="font-display text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">+62 851-4228-3153</p>
+                    <p class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">+62 851-4228-3153</p>
                 </a>
 
-                <a href="mailto:infokerjasama@reatrixweb.com" class="group bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-newspaper text-lg"></i>
+                <a href="mailto:infokerjasama@reatrixweb.com" class="spotlight-card group bg-slate-50 hover:bg-white p-7 rounded-3xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-newspaper text-xl"></i>
                     </div>
                     <p class="text-xs font-semibold text-slate-500 mb-1">Kemitraan &amp; Redaksi ReatrixWeb</p>
-                    <p class="font-display text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors break-all">infokerjasama@reatrixweb.com</p>
+                    <p class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors break-all">infokerjasama@reatrixweb.com</p>
                 </a>
 
-                <a href="mailto:cs@reatrixshop.com" class="group bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <a href="mailto:cs@reatrixshop.com" class="spotlight-card group bg-slate-50 hover:bg-white p-7 rounded-3xl border border-slate-200 hover:border-brand-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
                     </div>
                     <p class="text-xs font-semibold text-slate-500 mb-1">Customer Service ReatrixShop</p>
-                    <p class="font-display text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors break-all">cs@reatrixshop.com</p>
+                    <p class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors break-all">cs@reatrixshop.com</p>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- CORPORATE FOOTER -->
-    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8">
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
                 <!-- IDENTITAS EKOSISTEM -->
                 <div>
-                    <div class="mb-3.5 inline-block bg-white px-3 py-1.5 rounded-lg">
+                    <div class="mb-4 inline-block bg-white px-3.5 py-2 rounded-xl shadow-sm">
                         <img src="https://cdn.reatrixshop.com/img/product/1796061852119-reatrix-interaktive.webp" alt="Reatrix Interactive" class="h-7 w-auto object-contain">
                     </div>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    <p class="text-xs text-slate-400 leading-relaxed mb-5">
                         Jaringan bisnis digital yang menjembatani ekosistem informasi dan perdagangan produk digital melalui PT Reatrix Media Indonesia dan PT Reatrix Digital Indokarya.
                     </p>
                     <div class="flex gap-2.5">
-                        <a href="https://www.instagram.com/reatrixwebid" target="_blank" rel="noopener" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors text-xs">
+                        <a href="https://www.instagram.com/reatrixwebid" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5 text-xs">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/company/reatrixweb-media/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors text-xs">
+                        <a href="https://www.linkedin.com/company/reatrixweb-media/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5 text-xs">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </a>
-                        <a href="https://youtube.com/@reatrixwebid" target="_blank" rel="noopener" aria-label="YouTube" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors text-xs">
+                        <a href="https://youtube.com/@reatrixwebid" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5 text-xs">
                             <i class="fa-brands fa-youtube"></i>
                         </a>
-                        <a href="https://www.tiktok.com/@reatrixwebid" target="_blank" rel="noopener" aria-label="TikTok" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors text-xs">
+                        <a href="https://www.tiktok.com/@reatrixwebid" target="_blank" rel="noopener" aria-label="TikTok" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5 text-xs">
                             <i class="fa-brands fa-tiktok"></i>
                         </a>
                     </div>
@@ -780,14 +991,14 @@
 
                 <!-- ENTITAS TERDAFTAR -->
                 <div>
-                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-3">Entitas Badan Hukum</h4>
-                    <div class="space-y-3 text-xs text-slate-400">
+                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-4">Entitas Badan Hukum</h4>
+                    <div class="space-y-3.5 text-xs text-slate-400">
                         <div>
-                            <strong class="text-slate-200 block">PT REATRIX MEDIA INDONESIA</strong>
+                            <strong class="text-slate-200 block mb-0.5">PT REATRIX MEDIA INDONESIA</strong>
                             <span>NIB: 2001250085123 &bull; AHU-000281.AH.01.30.Tahun 2025</span>
                         </div>
                         <div>
-                            <strong class="text-slate-200 block">PT REATRIX DIGITAL INDOKARYA</strong>
+                            <strong class="text-slate-200 block mb-0.5">PT REATRIX DIGITAL INDOKARYA</strong>
                             <span>NIB: 2701260052823 &bull; AHU-005283.AH.01.30.Tahun 2026</span>
                         </div>
                     </div>
@@ -795,8 +1006,8 @@
 
                 <!-- KONTAK RESMI -->
                 <div>
-                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-3">Saluran Resmi</h4>
-                    <div class="space-y-2 text-xs text-slate-400 leading-relaxed">
+                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-white mb-4">Saluran Resmi</h4>
+                    <div class="space-y-2.5 text-xs text-slate-400 leading-relaxed">
                         <p>ReatrixWeb.com &amp; ReatrixShop.com</p>
                         <p>Telepon / WA: <strong class="text-slate-200">+62 851-4228-3153</strong></p>
                         <p>Email: <strong class="text-slate-200">cs@reatrixshop.com</strong> / <strong class="text-slate-200">infokerjasama@reatrixweb.com</strong></p>
@@ -804,8 +1015,8 @@
                 </div>
             </div>
 
-            <!-- COPYRIGHT TUNGGAL -->
-            <div class="pt-6 text-center">
+            <!-- COPYRIGHT -->
+            <div class="pt-7 text-center">
                 <p class="text-xs text-slate-400">Copyright 2026 &copy; All Rights Reserved. Reatrix Interactive</p>
             </div>
         </div>
@@ -813,12 +1024,12 @@
 
     <!-- SCRIPTS -->
     <script>
-        // 1. Auto-Locale Detection + Hash Route Sync (GitHub Pages Friendly)
+        // 1. Auto-Locale Detection + Hash Route Sync
         const LOCALE_CONTENT = {
             'id-id': {
                 lang: 'id',
                 title: 'Reatrix Interactive | Jaringan Bisnis Digital Terintegrasi',
-                heroHeadline: 'Menghubungkan <span class="text-brand-600">Media Teknologi</span> &amp; <span class="text-brand-600">Niaga Digital</span> dalam Satu Jaringan.',
+                heroHeadline: 'Menghubungkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Media Teknologi</span> &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Niaga Digital</span> dalam Satu Jaringan.',
                 heroDesc: 'Reatrix Interactive merupakan jaringan bisnis digital yang menjembatani ekosistem informasi dan perdagangan produk digital di Indonesia. Melalui sinergi dua entitas resmi—PT Reatrix Media Indonesia di sektor media teknologi dan PT Reatrix Digital Indokarya di sektor distribusi produk digital—kami menghadirkan layanan yang kredibel, cepat, dan terpercaya.',
                 nav_units: 'Unit Bisnis',
                 nav_legal: 'Tata Kelola & Legalitas',
@@ -836,7 +1047,7 @@
             'en-us': {
                 lang: 'en',
                 title: 'Reatrix Interactive | Digital Media & Digital Commerce Network',
-                heroHeadline: 'Connecting <span class="text-brand-600">Technology Media</span> &amp; <span class="text-brand-600">Digital Commerce</span> Under One Network.',
+                heroHeadline: 'Connecting <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Technology Media</span> &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Digital Commerce</span> Under One Network.',
                 heroDesc: 'Reatrix Interactive is a digital business network bridging information ecosystems and digital product commerce. Through the synergy of two official entities—PT Reatrix Media Indonesia in technology media and PT Reatrix Digital Indokarya in digital product distribution—we deliver credible, fast, and trusted services.',
                 nav_units: 'Business Units',
                 nav_legal: 'Governance & Legal',
@@ -854,7 +1065,7 @@
             'ms-my': {
                 lang: 'ms',
                 title: 'Reatrix Interactive | Rangkaian Media & Perdagangan Digital',
-                heroHeadline: 'Menghubungkan <span class="text-brand-600">Media Teknologi</span> &amp; <span class="text-brand-600">Niaga Digital</span> dalam Satu Rangkaian.',
+                heroHeadline: 'Menghubungkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Media Teknologi</span> &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">Niaga Digital</span> dalam Satu Rangkaian.',
                 heroDesc: 'Reatrix Interactive ialah rangkaian perniagaan digital yang menghubungkan ekosistem maklumat dan perdagangan produk digital. Melalui sinergi dua entiti rasmi—PT Reatrix Media Indonesia dalam media teknologi dan PT Reatrix Digital Indokarya dalam pengedaran produk digital—kami menyediakan perkhidmatan yang kredibel, pantas dan dipercayai.',
                 nav_units: 'Unit Perniagaan',
                 nav_legal: 'Tadbir Urus & Legaliti',
@@ -872,7 +1083,7 @@
             'ja-jp': {
                 lang: 'ja',
                 title: 'Reatrix Interactive | デジタルメディア＆デジタルコマースネットワーク',
-                heroHeadline: '<span class="text-brand-600">テックメディア</span>と<span class="text-brand-600">デジタル商取引</span>をひとつのネットワークへ。',
+                heroHeadline: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">テックメディア</span>と<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">デジタル商取引</span>をひとつのネットワークへ。',
                 heroDesc: 'Reatrix Interactiveは、情報エコシステムとデジタル製品取引をつなぐデジタルビジネスネットワークです。テックメディアを担うPT Reatrix Media Indonesiaとデジタル製品流通を担うPT Reatrix Digital Indokaryaのシナジーにより、信頼性が高く迅速なサービスを提供します。',
                 nav_units: '事業ユニット',
                 nav_legal: 'ガバナンス・法人情報',
@@ -890,7 +1101,7 @@
             'zh-cn': {
                 lang: 'zh-CN',
                 title: 'Reatrix Interactive | 数字媒体与数字商品商业网络',
-                heroHeadline: '将<span class="text-brand-600">科技媒体</span>与<span class="text-brand-600">数字商业</span>融汇于统一网络。',
+                heroHeadline: '将<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">科技媒体</span>与<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600">数字商业</span>融汇于统一网络。',
                 heroDesc: 'Reatrix Interactive 是一个连接信息生态与数字商品交易的数字商业网络。依托科技媒体实体 PT Reatrix Media Indonesia 与数字产品分发实体 PT Reatrix Digital Indokarya 的协同运作，我们提供可信、高效、安全的服务。',
                 nav_units: '业务单元',
                 nav_legal: '治理与合规资质',
@@ -960,33 +1171,97 @@
             if (fromHash) applyLocale(fromHash, false);
         });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const initialLocale = getLocaleFromHash() || detectLocaleFromBrowser();
-            applyLocale(initialLocale, true);
+        // 2. Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        let isMobileMenuOpen = false;
+
+        function toggleMobileMenu(forceClose = false) {
+            isMobileMenuOpen = forceClose ? false : !isMobileMenuOpen;
+            if (isMobileMenuOpen) {
+                mobileMenuDrawer.style.maxHeight = mobileMenuDrawer.scrollHeight + 'px';
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenuDrawer.style.maxHeight = '0px';
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
         });
 
-        // 2. Scroll Progress & Reveal Animation Observer
+        // 3. Scroll Progress & Navbar Shadow
         const progressBar = document.getElementById('scroll-progress');
+        const navbar = document.getElementById('main-navbar');
+
         window.addEventListener('scroll', () => {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const progress = docHeight > 0 ? window.scrollY / docHeight : 0;
             if (progressBar) {
                 progressBar.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
             }
+            if (navbar) {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-sm');
+                }
+            }
         }, { passive: true });
+
+        // 4. Scroll Reveal Observer & Animated Counter
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'), 10);
+            const duration = 1400;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentVal = Math.floor(easeOut * target);
+                el.textContent = currentVal.toLocaleString('id-ID');
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target.toLocaleString('id-ID');
+                }
+            }
+            requestAnimationFrame(update);
+        }
 
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                    entry.target.classList.add('is-visible');
+                    entry.target.querySelectorAll('.counter').forEach(counter => {
+                        if (!counter.dataset.animated) {
+                            counter.dataset.animated = 'true';
+                            animateCounter(counter);
+                        }
+                    });
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.12 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
 
-        // 3. Blogspot Feed Handler
+        // 5. Interactive Mouse Spotlight on Cards
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // 6. Blogspot Feed Handler
         function handleBlogspotFeed(data) {
             const entries = data.feed && data.feed.entry;
             const headlineContainer = document.getElementById('headline-container');
@@ -1014,21 +1289,21 @@
 
                 if (index === 0) {
                     headlineContainer.innerHTML = `
-                        <a href="${link}" target="_blank" rel="noopener" class="group block bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
+                        <a href="${link}" target="_blank" rel="noopener" class="group block bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-brand-300 hover:shadow-xl transition-all duration-300">
                             <div class="grid lg:grid-cols-12">
-                                <div class="lg:col-span-6 aspect-video lg:aspect-auto lg:h-[280px] overflow-hidden bg-slate-200">
+                                <div class="lg:col-span-6 aspect-video lg:aspect-auto lg:h-[300px] overflow-hidden bg-slate-200">
                                     <img src="${imageUrl}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 </div>
-                                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center">
-                                    <span class="bg-brand-600 text-white text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider w-fit mb-3">
+                                <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-center">
+                                    <span class="bg-brand-600 text-white text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider w-fit mb-3.5">
                                         Sorotan Utama
                                     </span>
-                                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors mb-3">
+                                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors mb-4">
                                         ${title}
                                     </h3>
-                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 uppercase tracking-wider">
+                                    <span class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 uppercase tracking-wider">
                                         Baca Artikel
-                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                                     </span>
                                 </div>
                             </div>
@@ -1036,12 +1311,12 @@
                     `;
                 } else {
                     listHtml += `
-                        <a href="${link}" target="_blank" rel="noopener" class="group flex items-center gap-4 bg-white p-3.5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all">
+                        <a href="${link}" target="_blank" rel="noopener" class="group flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md hover:-translate-y-0.5 transition-all">
                             <div class="w-20 h-20 sm:w-24 sm:h-20 flex-shrink-0 rounded-xl overflow-hidden bg-slate-100">
                                 <img src="${imageUrl}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="flex-grow min-w-0">
-                                <span class="text-[10px] font-semibold text-brand-600 block mb-0.5">ReatrixWeb News</span>
+                                <span class="text-[10px] font-bold text-brand-600 uppercase tracking-wider block mb-1">ReatrixWeb News</span>
                                 <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 leading-snug group-hover:text-brand-700 transition-colors line-clamp-2">
                                     ${title}
                                 </h3>
@@ -1054,7 +1329,7 @@
             listContainer.innerHTML = listHtml;
         }
 
-        // 4. FAQ Accordion
+        // 7. FAQ Accordion
         document.querySelectorAll('.rtx-faq-trigger').forEach(trigger => {
             trigger.addEventListener('click', () => {
                 const parent = trigger.closest('.rtx-faq-item');
@@ -1063,17 +1338,22 @@
                 const isOpen = parent.classList.contains('faq-open');
 
                 document.querySelectorAll('.rtx-faq-item').forEach(item => {
-                    item.classList.remove('faq-open', 'border-brand-300');
+                    item.classList.remove('faq-open', 'border-brand-300', 'shadow-sm');
                     item.querySelector('.rtx-faq-body').style.maxHeight = '0';
                     item.querySelector('.rtx-faq-icon').style.transform = 'rotate(0deg)';
                 });
 
                 if (!isOpen) {
-                    parent.classList.add('faq-open', 'border-brand-300');
+                    parent.classList.add('faq-open', 'border-brand-300', 'shadow-sm');
                     body.style.maxHeight = body.scrollHeight + "px";
                     icon.style.transform = 'rotate(180deg)';
                 }
             });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialLocale = getLocaleFromHash() || detectLocaleFromBrowser();
+            applyLocale(initialLocale, true);
         });
     </script>
     <script src="https://www.reatrixweb.com/feeds/posts/default?alt=json-in-script&callback=handleBlogspotFeed&max-results=7"></script>
